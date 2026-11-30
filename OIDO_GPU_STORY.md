@@ -11,7 +11,8 @@ Oido's speech model ("nemo8", 13 million weights) turns audio into text. On the 
 came down to 0.54 s of GPU time. The steps that mattered, in order: store the data so neighbouring GPU threads read
 neighbouring memory; turn every heavy step into the same matrix multiply; replace the compiler's matrix multiply with
 hand-written GPU assembly; raise the GPU clock; then remove wasted work, wasted jobs and idle GPU cores one at a time.
-The GPU is now level with the CPU on a 10 s clip while leaving the CPU cores almost idle.
+On 11-13 the GPU was level with the CPU on a 10 s clip while leaving the CPU cores almost idle.
+(Later update: the CPU engine became faster. On 2026-11-22 a 10 s clip took 323 ms on the CPU and 463 ms on the GPU.)
 
 ## 10 s of speech, GPU time, step by step
 
@@ -164,8 +165,8 @@ GPU time per clip after all of this (same text as the reference at every length)
   same happens just past 5.1 s and 10.2 s.
 - **The big convolution** in the front end: 101 ms of a 10 s clip. It already runs near the kernel's limit.
 - **Host overhead**: about 30 ms per clip outside the GPU, half of it building and writing the plan.
-- The GPU still needs the CPU's 0.55 s beaten by a clear margin to be the better choice on speed alone. Its
-  advantage today is that the CPU stays free.
+- To be the better choice on speed alone, the GPU would need to beat the CPU by a clear margin. The CPU took
+  0.55 s on 11-13 and 323 ms on 2026-11-22 (GPU 463 ms). The GPU's advantage is that the CPU stays free.
 
 ## How to check any of this yourself
 
