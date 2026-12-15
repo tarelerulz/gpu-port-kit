@@ -180,3 +180,12 @@ variables in `gpuport/config.py`. The tests that need them say so when the files
 - `shaders/common.glsl`, `shaders/specialization.glsl`, `shaders/gemm12.comp`: MIT (see `shaders/LICENSE-shaders`).
 - `shaders/speech-app/*.comp` (the older speech-app shaders, written by the author): MIT, same terms as `shaders/LICENSE-shaders`.
 - Not included: the model weights (linked above).
+
+## Related projects
+
+More from [tarelerulz](https://github.com/tarelerulz) (offline speech and AI on the Raspberry Pi 400):
+
+- [oido](https://github.com/tarelerulz/oido): offline speech-to-text for the Raspberry Pi 400 and Android phones
+- [oido-streaming](https://github.com/tarelerulz/oido-streaming): live streaming dictation code for oido on the Pi 400 GPU
+- [pi-gpu-asr4all](https://github.com/tarelerulz/pi-gpu-asr4all): asr4all-m speech-to-text on the Pi GPU with hand-written shaders
+- [pi400-ai-notes](https://github.com/tarelerulz/pi400-ai-notes): measured results for local speech, text-to-speech and LLMs on a Pi 400
